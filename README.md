@@ -2,7 +2,7 @@
 
 対象リポジトリを調べ、品質リスクをテスト戦略、プログラム境界のシナリオ、E2E シナリオ、探索的テストの計画へ具体化する、Claude Code と Codex の両方で使える plugin です。
 
-`design-test-strategy` がリポジトリ全体の戦略を作り、最小の担当レベル、Small・Medium・Large、差し替えてよい境界をその戦略資料に定めます。`design-api-test-scenarios`、`design-e2e-test-scenarios`、`plan-exploratory-testing` は、その戦略資料を読んで、変更ごとの設計資料を作ります。三つが共有する、品質リスクと既存テストの証拠を最小の担当レベルへ対応付ける判断は、内部の `map-test-coverage` にあります。`design-api-test-scenarios` は業務ごとに、公開する操作、要求と応答の項目、返す Code と再試行の可否を決め、受け入れテストと入口の実装はこの公開契約から始まります。
+`design-test-strategy` がリポジトリ全体の戦略を作り、最小の担当レベル、Small・Medium・Large、差し替えてよい境界をその戦略資料に定めます。`design-api-test-scenarios`、`design-e2e-test-scenarios`、`plan-exploratory-testing` は、その戦略資料を読んで、変更ごとの設計資料を作ります。三つが共有する、品質リスクと既存テストの証拠を最小の担当レベルへ対応付ける判断は、内部の `map-test-coverage` にあります。`design-api-test-scenarios` は業務ごとに、公開する操作、要求と応答の項目、返す Code と再試行の可否を決め、受け入れテストと入口の実装はこの公開契約から始まります。この資料のテンプレートと見本は `design-api-test-scenarios` の `assets/` にあり、文章の書き方と図の描き方は write-doc の書くときの規範と図解ガイドに従います。
 
 性能とセキュリティの詳細な戦略、探索の実行、テストコードの実装、バグの修正は扱いません。
 
