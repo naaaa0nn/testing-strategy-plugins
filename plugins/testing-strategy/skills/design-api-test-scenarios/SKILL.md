@@ -7,7 +7,7 @@ description: 確定済みテスト戦略と業務の資料から、一つの業�
 
 一つの業務について、外へ公開する操作の契約と、それを確かめる具体シナリオを1本の資料に決めて保存する。この資料は、受け入れテストを最初に赤で置き、入口を実装するときの写し元になる。契約をどの資料も持たないと、受け入れテストは内側の層を作った後にしか書けず、入口の形を実装者が推測することになるからである。
 
-入力は `target_repository`、`request`、`test_strategy_path`（確定済みのテスト戦略）、`crosscutting_design_path`（呼び手の識別と権限とエラーの分類を決めた横断的関心事の設計か、それを定めた要求）、`scope`（対象の業務と変更の範囲）、`document_destination` と、任意の `references` である。戦略資料の読み方、既存テストの証拠の扱い、担当レベルの配分、問い方、書き方は、内部判断 `map-test-coverage` に従う。ここには、この資料に固有の判断だけを書く。
+入力は `target_repository`、`request`、`test_strategy_path`（確定済みのテスト戦略）、`crosscutting_design_path`（呼び手の識別と権限とエラーの分類を決めた横断的関心事の設計か、それを定めた要求）、`scope`（対象の業務と変更の範囲）、`document_destination`（新規は `{output_directory, name}`、更新は `{update_target}`、どちらも絶対パス）と、任意の `references` である。戦略資料の読み方、既存テストの証拠の扱い、担当レベルの配分、問い方、書き方は、内部判断 `map-test-coverage` に従う。ここには、この資料に固有の判断だけを書く。
 
 ## 公開契約は、この資料が決める
 
@@ -41,7 +41,11 @@ description: 確定済みテスト戦略と業務の資料から、一つの業�
 
 ## 保存する
 
-本文を `material: [{kind: text, content: <本文>}]` として、`document_type: api-test-scenarios`、`document_destination`、`references` とともに `write-doc` へ渡す。節の構成と、検査が読む目印（シナリオの見出しと gherkin のブロック、Code の表の見出し行）は、その型のテンプレートに従う。保存後、業務の資料と公開契約からシナリオ・Code の抜けを探し、各シナリオから根拠へ戻って、下位で足りる重複や今は要らない公開面を外す。実装者がこの資料だけから受け入れテストを書けるかも確かめ、直せない不足は未決として `status` を `unresolved` にする。
+書く前に、[テンプレート](assets/templates/api-test-scenarios.md) と [見本](assets/examples/api-test-scenarios.example.md) を読む。テンプレートは、この資料で外しやすい点と、検査が読む目印（シナリオの見出しと gherkin のブロック、Code の表の見出し行）を持つ。見本は判断の違いを見せる抜粋で、写す対象ではない。
+
+資料は `write-doc` に書かせる。本文を素材として、`document_destination` を保存先として渡し、このテンプレートと `references` を追加で従う資料として渡す。文書型は指定しない。文章は `write-doc` の書くときの規範に、図は図解ガイドに従う。
+
+保存後、業務の資料と公開契約からシナリオ・Code の抜けを探し、各シナリオから根拠へ戻って、下位で足りる重複や今は要らない公開面を外す。実装者がこの資料だけから受け入れテストを書けるかも確かめ、直せない不足は未決として `status` を `unresolved` にする。
 
 ## 止まるとき
 
