@@ -57,7 +57,7 @@ description: 番号の付いた守る結果（不変条件）と、それを確�
 
 ## 保存する
 
-書く前に [テンプレート](assets/templates/invariant-placement.md) を読む。資料は `document_destination` に自分で保存し、`references` があればそれにも従う。冒頭に、どの業務の、どの版の仕様（資料とモデルの commit）を写したかを書く。実装がどの版の仕様を写すのかを一つに決めるためである。
+書く前に [テンプレート](assets/templates/invariant-placement.md) を読む。資料は `document_destination` に自分で保存し、`references` があればそれにも従う。冒頭に、どの業務の、どの資料とモデルを写したかを書く。資料とモデルが表と別の repository にあるときだけ、それぞれに写した commit を版として添える。同じ repository にあれば、表と資料は同じ commit で一緒に変わるので、版を書くと表を直すたびに古い版が残るだけになる。別の repository なら、版が無いと実装がどの版の仕様を写すのかを一つに決められない。
 
 保存後、`invariant_sources` のすべての番号が表にちょうど一度現れること、`model_checks` の検査がどれかの行から指されているか、指されない理由が本文にあることを確かめる。直せない不足は未決として `status` を `unresolved` にする。
 
