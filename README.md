@@ -2,7 +2,7 @@
 
 対象リポジトリを調べ、品質リスクをテスト戦略、プログラム境界のシナリオ、E2E シナリオ、探索的テストの計画へ具体化する、Claude Code と Codex の両方で使える plugin です。
 
-`design-test-strategy` がリポジトリ全体の戦略を作り、最小の担当レベル、Small・Medium・Large、差し替えてよい境界をその戦略資料に定めます。`design-api-test-scenarios`、`design-e2e-test-scenarios`、`plan-exploratory-testing`、`design-invariant-placement` は、その戦略資料を読んで、変更ごとの設計資料を作ります。四つが共有する、品質リスクと既存テストの証拠を最小の担当レベルへ対応付ける判断は、内部の `map-test-coverage` にあります。`design-api-test-scenarios` は業務ごとに、公開する操作、入力と出力の業務の意味、呼び手が出会う結果の種類と送り直してよいかを決め、受け入れテストと入口の実装はこの公開契約から始まります。`design-invariant-placement` は、番号の付いた不変条件ごとに実装のどこで守るか（型、DB の宣言の制約、版の照合と処理済みキー、操作列のテスト）を一つに決めた持ち場の表を作り、実装はこの表を入力にします。どの入口も利用者には問わず、答えで成果が変わる論点は未決として返して止まります。
+`design-test-strategy` がリポジトリ全体の戦略を作り、最小の担当レベル、Small・Medium・Large、差し替えてよい境界をその戦略資料に定めます。`design-api-test-scenarios`、`design-e2e-test-scenarios`、`plan-exploratory-testing`、`design-invariant-placement` は、その戦略資料を読んで、変更ごとの設計資料を作ります。四つが共有する、品質リスクと既存テストの証拠を最小の担当レベルへ対応付ける判断は、内部の `map-test-coverage` にあります。`design-api-test-scenarios` は業務ごとに、公開する操作、入力と出力の業務の意味、呼び手が出会う結果の種類と送り直してよいかを決め、受け入れテストと入口の実装はこの公開契約から始まります。`design-invariant-placement` は、番号の付いた不変条件ごとに実装のどこで守るか（型、版の照合と処理済みキー、操作列のテスト、DB の宣言の制約、usecase の一つのトランザクション、Outbox の後続の手順と見張り）を、決まりが一つの集約の中か、同じ種類の別の集約か、別の種類の集約かで一つに決めた持ち場の表を作り、実装はこの表を入力にします。どの入口も利用者には問わず、答えで成果が変わる論点は未決として返して止まります。
 
 性能とセキュリティの詳細な戦略、探索の実行、テストコードの実装、バグの修正は扱いません。
 
